@@ -1,0 +1,25 @@
+# 多屏互动（TCL 雷鸟 / com.tcl.universal.nScreen）广告域名拦截
+# Quantumult X 分流远程资源（[filter_remote] 订阅，按域名拦截，无需 MitM）
+# 抓包依据：quantumult-x-2026-12-19-192937.har
+# 更新时间：2026-12-19
+#
+# 订阅方式（QX 配置文件）：
+# [filter_remote]
+# https://raw.githubusercontent.com/yunjohn/ad/main/tcl_nscreen_filter.list, tag=多屏互动去广告, update-interval=86400, enabled=true
+#
+# 说明：只列纯广告 / 广告回传域名，可放心整域拦截；
+#       tcast-o.api.leiniao.com 同时承载家庭设备、底部导航等正常业务，不能整域拦截，
+#       广告位改写请配合 tcl_nscreen_rewrite.conf 使用。
+
+# Menta（盟泰）广告 SDK
+host-suffix, mentamob.com, reject
+# Menta 广告回传 / 注册（advlion、fibo 为 SDK 上报与 Ve 服务域名）
+host-suffix, advlion.com, reject
+host-suffix, fibo.cn, reject
+# 穿山甲
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, pglstatp-toutiao.com, reject
+# 优量汇
+host-suffix, gdt.qq.com, reject
+# 雷鸟自有埋点上报（仅上报，非业务接口）
+host, dc-o.api.leiniao.com, reject
